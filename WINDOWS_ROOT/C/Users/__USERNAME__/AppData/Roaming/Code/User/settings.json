@@ -162,5 +162,5 @@
     "[csv]": {
         "editor.inlayHints.maximumLength": 0
     },
-    "workbench.experimental.modernUI": false,
+    "workbench.experimental.modernUI": false
 }
