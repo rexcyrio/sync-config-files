@@ -1,4 +1,4 @@
-$VERSION_IDENTIFIER = 'IntelliJIdea2026.1'
+$VERSION_IDENTIFIER = 'IntelliJIdea2026.3'
 
 $folders = @(
     "$HOME\AppData\Roaming\JetBrains\$VERSION_IDENTIFIER\tasks\*",
