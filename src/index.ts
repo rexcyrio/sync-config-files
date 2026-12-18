@@ -61,7 +61,7 @@ const vscodeConfig: Config[] = [
 ];
 
 // might need to change this as needed
-const intelliJIdentifier = "IntelliJIdea2026.1";
+const intelliJIdentifier = "IntelliJIdea2026.3";
 
 const intelliJConfig: Config[] = [
   {
