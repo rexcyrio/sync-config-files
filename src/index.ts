@@ -62,6 +62,7 @@ const vscodeConfig: Config[] = [
 
 // might need to change this as needed
 const intelliJIdentifier = "IntelliJIdea2026.3";
+const intelliJProgramFilesIdentifier = "IntelliJ IDEA 2025.3";
 
 const intelliJConfig: Config[] = [
   {
@@ -294,7 +295,14 @@ const homeConfig: Config[] = [
   },
   {
     type: Resource.file,
-    pathComponents: ["C:", "Users", "__USERNAME__", ".config", "ccstatusline","settings.json"],
+    pathComponents: [
+      "C:",
+      "Users",
+      "__USERNAME__",
+      ".config",
+      "ccstatusline",
+      "settings.json",
+    ],
   },
   {
     type: Resource.file,
@@ -328,7 +336,12 @@ const homeConfig: Config[] = [
   },
   {
     type: Resource.file,
-    pathComponents: ["C:", "Users", "__USERNAME__", "cleanup_ClaudeCodeInTempFolder.ps1"],
+    pathComponents: [
+      "C:",
+      "Users",
+      "__USERNAME__",
+      "cleanup_ClaudeCodeInTempFolder.ps1",
+    ],
   },
   {
     type: Resource.file,
@@ -663,6 +676,10 @@ Copying
         throw new Error(`Unknown config.type '${config.type}'`);
     }
   }
+
+  if (copyDirection === CopyDirection.fromLocalMachineToRepo) {
+    hideIntelliJBundledPluginsIfAny();
+  }
 }
 
 function convertToRepoPath(symbolicMachinePath: string) {
@@ -696,6 +713,48 @@ function debugLog(...message: any[]) {
   if (DEBUG) {
     console.log(...message);
   }
+}
+
+async function hideIntelliJBundledPluginsIfAny() {
+  const concreteMachinePathIntelliJBundledPlugins = `C:\\Program Files\\JetBrains\\${intelliJProgramFilesIdentifier}\\plugins`;
+
+  const bundledPlugins = new Set(
+    await fs.promises.readdir(concreteMachinePathIntelliJBundledPlugins),
+  );
+
+  const repoPathPluginsFile = path.join(
+    WINDOWS_ROOT,
+    "C",
+    "Users",
+    "__USERNAME__",
+    "AppData",
+    "Roaming",
+    "JetBrains",
+    intelliJIdentifier,
+    "plugins",
+  );
+
+  const pluginsFileRaw = await fs.promises.readFile(repoPathPluginsFile, {
+    encoding: "utf8",
+    flag: "r",
+  });
+
+  const listOfPlugins = pluginsFileRaw.split("\n");
+  const listOfPluginsUserInstalledOnly: string[] = [];
+
+  for (const plugin of listOfPlugins) {
+    if (bundledPlugins.has(plugin)) {
+      // do nothing
+    } else {
+      listOfPluginsUserInstalledOnly.push(plugin);
+    }
+  }
+
+  const pluginsFileToWrite = listOfPluginsUserInstalledOnly.join("\n");
+  await fs.promises.writeFile(repoPathPluginsFile, pluginsFileToWrite, {
+    encoding: "utf8",
+    flag: "w",
+  });
 }
 
 async function main() {
