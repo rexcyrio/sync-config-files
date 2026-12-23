@@ -232,6 +232,20 @@ const intelliJConfig: Config[] = [
       "terminal.xml",
     ],
   },
+  {
+    type: Resource.file,
+    pathComponents: [
+      "C:",
+      "Users",
+      "__USERNAME__",
+      "AppData",
+      "Roaming",
+      "JetBrains",
+      intelliJIdentifier,
+      "colors",
+      "_@user_VSCode Dark Brighter.icls",
+    ],
+  },
 ];
 
 const notepadPlusPlusConfig: Config[] = [
