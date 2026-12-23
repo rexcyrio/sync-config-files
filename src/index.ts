@@ -657,19 +657,26 @@ Copying
         break;
 
       case Resource.listFolderContentsOnly:
-        // ls the folder contents
-        let listOfExtensionNames = await fs.promises.readdir(source);
+        // `ls` the folder contents and keep a text file of the output in the repo only
+        // i.e., do not copy the "extensions" or "plugins" text file to the local machine (!)
+        if (copyDirection === CopyDirection.fromLocalMachineToRepo) {
+          // ls the folder contents
+          let listOfExtensionNames = await fs.promises.readdir(source);
 
-        listOfExtensionNames = listOfExtensionNames.map((extensionName) =>
-          extensionName
-            .replace(WINDOWS_PLATFORM_NAME, GENERIC_PLATFORM_NAME)
-            .replace(LINUX_PLATFORM_NAME, GENERIC_PLATFORM_NAME),
-        );
+          listOfExtensionNames = listOfExtensionNames.map((extensionName) =>
+            extensionName
+              .replace(WINDOWS_PLATFORM_NAME, GENERIC_PLATFORM_NAME)
+              .replace(LINUX_PLATFORM_NAME, GENERIC_PLATFORM_NAME),
+          );
 
-        const listOfExtensionNamesAsSingleString =
-          listOfExtensionNames.join("\n");
+          const listOfExtensionNamesAsSingleString =
+            listOfExtensionNames.join("\n");
 
-        await fs.promises.writeFile(target, listOfExtensionNamesAsSingleString);
+          await fs.promises.writeFile(
+            target,
+            listOfExtensionNamesAsSingleString,
+          );
+        }
         break;
 
       default:
